@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RecipeNest | Admin Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    background:
+        linear-gradient(120deg, rgba(8,8,8,.92), rgba(32,20,8,.85)),
+        url("https://images.unsplash.com/photo-1490645935967-10de6ba17061")
+        center/cover no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+/* Main Layout */
+
+.admin-wrapper {
+    width: 950px;
+    min-height: 570px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(20,20,20,.93);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+
+/* Left Side */
+
+.admin-info {
+    padding: 55px 40px;
+    background: linear-gradient(145deg, #211609, #100e0a);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-info::after {
+    content: "♨";
+    position: absolute;
+    font-size: 250px;
+    color: rgba(255,152,0,.06);
+    right: -25px;
+    bottom: -65px;
+}
+
+.brand {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 65px;
+    position: relative;
+    z-index: 1;
+}
+
+.brand span {
+    color: #ff9800;
+}
+
+.admin-badge {
+    width: 85px;
+    height: 85px;
+    background: linear-gradient(135deg,#ffb52e,#ff7000);
+    border-radius: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 42px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(255,152,0,.25);
+    position: relative;
+    z-index: 1;
+}
+
+.admin-info h1 {
+    font-size: 35px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.admin-info h1 span {
+    color: #ff9800;
+}
+
+.admin-info p {
+    color: #aaa;
+    line-height: 1.8;
+    font-size: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.features {
+    margin-top: 35px;
+    position: relative;
+    z-index: 1;
+}
+
+.features div {
+    margin-bottom: 16px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.features span {
+    color: #ff9800;
+    margin-right: 10px;
+}
+
+/* Right Side */
+
+.login-section {
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-section h2 {
+    color: white;
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+.form-group label {
+    color: #ddd;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    background: #292929;
+    border: 1px solid #444;
+    border-radius: 9px;
+    outline: none;
+    color: white;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.form-group input:focus {
+    border-color: #ff9800;
+    box-shadow: 0 0 10px rgba(255,152,0,.15);
+}
+
+.form-group input::placeholder {
+    color: #777;
+}
+
+.admin-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg,#ffb52e,#ff7200);
+    color: #17100a;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+    margin-top: 12px;
+}
+
+.admin-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(255,152,0,.3);
+}
+
+.security {
+    margin-top: 25px;
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.back-home {
+    text-decoration: none;
+    text-align: center;
+    color: #ff9800;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.back-home:hover {
+    color: #ffc04d;
+}
+
+/* Responsive */
+
+@media(max-width: 750px) {
+    .admin-wrapper {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .admin-info {
+        padding: 30px;
+    }
+
+    .brand {
+        margin-bottom: 25px;
+    }
+
+    .admin-info h1 {
+        font-size: 28px;
+    }
+
+    .features {
+        margin-top: 20px;
+    }
+
+    .login-section {
+        padding: 35px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+{% include 'nav.html' %}
+<div class="admin-wrapper" style="margin-top: 70px;">
+
+    <!-- Admin Information -->
+
+    <div class="admin-info">
+
+        <div class="brand">
+            Recipe<span>Nest.</span>
+        </div>
+
+        <div class="admin-badge">🛡️</div>
+
+        <h1>
+            Admin <span>Control</span><br>
+            Center
+        </h1>
+
+        <p>
+            Manage your RecipeNest platform,
+            organize delicious recipes and
+            keep everything running smoothly.
+        </p>
+
+        <div class="features">
+            <div><span>✦</span> Recipe Management</div>
+            <div><span>✦</span> User Management</div>
+            <div><span>✦</span> Category Management</div>
+            <div><span>✦</span> Platform Analytics</div>
+        </div>
+
+    </div>
+
+    <!-- Admin Login Form -->
+
+    <div class="login-section">
+
+        <h2>Welcome, Admin!</h2>
+
+        <p class="subtitle">
+            Sign in to access your dashboard.
+        </p>
+
+        <form action="#" method="POST">
+
+            <div class="form-group">
+                <label>Admin Email</label>
+                <input type="email"
+                       name="email"
+                       placeholder="Enter admin email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password"
+                       name="password"
+                       placeholder="Enter admin password"
+                       required>
+            </div>
+
+            <button type="submit" class="admin-btn">
+                Secure Admin Login →
+            </button>
+
+        </form>
+
+        <div class="security">
+            🛡️ Restricted Access | Authorized Admins Only
+            <br>
+            RecipeNest Administration Portal
+        </div>
+
+        <a href="index.html" class="back-home">
+            ← Back to Website
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecipeNest - Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)),
+                url("https://images.unsplash.com/photo-1473093295043-cdd812d0e601")
+                center/cover no-repeat;
+        }
+
+        .register-container {
+            width: 420px;
+            padding: 35px;
+            background: rgba(20, 20, 20, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+            border: 1px solid #444;
+        }
+
+        .logo {
+            text-align: center;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .logo span {
+            color: #ff9800;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #bbb;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: white;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            background: #292929;
+            border: 1px solid #555;
+            border-radius: 7px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #ff9800;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            background: #ff9800;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            background: #e68900;
+        }
+
+        .login-link {
+            text-align: center;
+            color: #bbb;
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #ff9800;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-home:hover,
+        .login-link a:hover {
+            color: #ff9800;
+        }
+
+        @media(max-width: 480px) {
+            .register-container {
+                width: 90%;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+{% include 'nav.html' %}
+<div class="register-container" style="margin-top: 80px ;">
+        {% include 'messages.html' %}
+
+        <div class="logo">
+            Recipe<span>Nest</span> 🍳
+        </div>
+
+        <p class="subtitle">
+            Discover delicious recipes and share your passion!
+        </p>
+
+        <h2>Create Account</h2>
+
+        <form action="register_save" method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="fullname"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username"
+                       placeholder="Choose a username" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Create password"
+                       minlength="8" required>
+            </div>
+
+
+            <button type="submit" class="register-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+        <a href="index.html" class="back-home">
+            ← Back to Home
+        </a>
+
+    </div>
+ <script>
+        a=document.getElementById("msg")
+    if(a){
+        setTimeout(() => {
+            a.remove()
+        }, 2000);
+    }
+    </script>
+</body>
+</html>
