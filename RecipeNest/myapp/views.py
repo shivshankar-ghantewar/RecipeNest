@@ -43,4 +43,16 @@ def owner_login(request):
             return redirect("owners")
     else:
         return HttpResponse("something is wrong")
+
+def user_login(request):
+    if request.method=="POST":
+        email=request.POST["email"]
+        password=request.POST["password"]
+        data1=users.objects.filter(email=email,password=password)
+        if data1:
+            return render(request,"user_dashboard.html")
+        else:
+            messages.success(request,"user login failed")
+            return redirect("signin")
+            
     
