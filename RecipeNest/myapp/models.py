@@ -8,4 +8,15 @@ class users(models.Model):
     username=models.CharField(max_length=20)
     password=models.CharField(max_length=20)
 
+    def __str__(self):
+        return self.fullname
+
+
+class owner(models.Model):
+    email=models.CharField(max_length=20)
+    password=models.CharField(max_length=20)
+
+    def __str__(self):
+        return self.email
+    
     

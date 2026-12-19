@@ -1,6 +1,7 @@
-from django.shortcuts import render,redirect
-from .models import users 
+from django.shortcuts import render,redirect,HttpResponse
+from .models import users,owner
 from django.contrib import messages
+from django.contrib.auth.hashers import check_password
 
 # Create your views here.
 
@@ -28,5 +29,18 @@ def register_save(request):
 def signin(request):
     return render(request,"login.html")
 
-def owner(request):
+def owners(request):
     return render(request,"owner.html")
+
+def owner_login(request):
+    if request.method=="POST":
+        email=request.POST["email"]
+        password=request.POST["password"]
+        data=owner.objects.filter(email=email,password=password)
+        if data:
+            return render(request,"owner_dashboard.html")
+        else:
+            return redirect("owners")
+    else:
+        return HttpResponse("something is wrong")
+    

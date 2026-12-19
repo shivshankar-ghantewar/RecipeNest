@@ -294,8 +294,8 @@ body {
             Sign in to access your dashboard.
         </p>
 
-        <form action="#" method="POST">
-
+        <form action="/owner_login" method="POST">
+            {% csrf_token %}
             <div class="form-group">
                 <label>Admin Email</label>
                 <input type="email"
@@ -324,7 +324,7 @@ body {
             RecipeNest Administration Portal
         </div>
 
-        <a href="index.html" class="back-home">
+        <a href="/" class="back-home">
             ← Back to Website
         </a>
 
