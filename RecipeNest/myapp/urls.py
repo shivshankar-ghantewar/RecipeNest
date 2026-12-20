@@ -10,4 +10,5 @@ urlpatterns = [
    path("owners",views.owners, name="owners"),
    path("owner_login",views.owner_login, name="owner_login"),
    path("user_login",views.user_login, name="user_login"),
+   path("owner_dashboard",views.owner_dashboard, name="owner"),
 ]

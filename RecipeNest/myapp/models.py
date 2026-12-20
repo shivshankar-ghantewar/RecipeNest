@@ -18,5 +18,18 @@ class owner(models.Model):
 
     def __str__(self):
         return self.email
+
+
+
+class Recipe(models.Model):
+    user = models.ForeignKey(users,on_delete=models.CASCADE,related_name="recipes")
+
+    recipe_name = models.CharField(max_length=200)
+    description = models.TextField()
+    ingredients = models.TextField()
+    image = models.ImageField(upload_to="recipes/")
+
+    def __str__(self):
+        return self.recipe_name
     
     

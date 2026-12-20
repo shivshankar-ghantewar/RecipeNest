@@ -38,11 +38,26 @@ def owner_login(request):
         password=request.POST["password"]
         data=owner.objects.filter(email=email,password=password)
         if data:
-            return render(request,"owner_dashboard.html")
+            request.session["username"]=email  # session start
+
+            return HttpResponse("<script> window.alert('welcome Admin'); window.location.href='/owner_dashboard';</script>")
         else:
             return redirect("owners")
     else:
         return HttpResponse("something is wrong")
+
+
+def user_count_dashboard(request):
+    u_data=users.objects.all()
+    return render(request,"owner_dashboard.html",{"u_data":u_data})
+        
+def owner_dashboard(request):
+    email=request.session.get("username")  # get session username
+    sessionname=email.split("@")[0]
+    return render(request,"owner_dashboard.html",{"sessionname":sessionname})
+
+
+
 
 def user_login(request):
     if request.method=="POST":
