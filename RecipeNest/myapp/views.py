@@ -54,8 +54,9 @@ def user_count_dashboard(request):
 def owner_dashboard(request):
     email=request.session.get("username")  # get session username
     sessionname=email.split("@")[0]
-
-    return render(request,"owner_dashboard.html",{"sessionname":sessionname})
+    recipe_data=Recipe.objects.count()
+    user_data=users.objects.count()
+    return render(request,"owner_dashboard.html",{"sessionname":sessionname,"recipe_data":recipe_data,"user_data":user_data})
 
 
 
@@ -91,4 +92,6 @@ def add_recipe(request):
 
     return render(request, "add_recipe.html")        
             
-    
+def owner_logout(request):
+    del request.session["username"]   # session end
+    return redirect("owners")    
