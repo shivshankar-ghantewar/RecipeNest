@@ -1,196 +1,186 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>RecipeNest | Users Dashboard</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
 
     <style>
-        body {
-            background-color: #f5f7fb;
-            font-family: Arial, sans-serif;
-        }
+      body {
+        background-color: #f5f7fb;
+        font-family: Arial, sans-serif;
+      }
 
-        .main-container {
-            margin-top: 50px;
-            padding: 25px;
-        }
+      .main-container {
+        margin-top: 50px;
+        padding: 25px;
+      }
 
-        .count-card {
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 25px;
-            width: 250px;
-            margin-bottom: 30px;
-        }
+      .count-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 25px;
+        width: 250px;
+        margin-bottom: 30px;
+      }
 
-        .count-number {
-            font-size: 45px;
-            font-weight: bold;
-            color: #0d6efd;
-        }
+      .count-number {
+        font-size: 45px;
+        font-weight: bold;
+        color: #0d6efd;
+      }
 
-        .table-container {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            border: 1px solid #e5e7eb;
-            overflow-x: auto;
-        }
+      .table-container {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #e5e7eb;
+        overflow-x: auto;
+      }
 
-        .table th {
-            white-space: nowrap;
-        }
+      .table th {
+        white-space: nowrap;
+      }
 
-        .search-box {
-            width: 100%;
-            max-width: 400px;
-        }
+      .search-box {
+        width: 100%;
+        max-width: 400px;
+      }
 
-        .search-box input {
-            padding: 11px 15px;
-            border-radius: 8px;
-        }
+      .search-box input {
+        padding: 11px 15px;
+        border-radius: 8px;
+      }
     </style>
-</head>
+  </head>
 
-<body>
-
+  <body>
     {% include 'nav.html' %}
 
     <div class="container main-container">
+      <!-- Heading -->
+      <h2 class="fw-bold mb-2">Users Management</h2>
 
-        <!-- Heading -->
-        <h2 class="fw-bold mb-2">Users Management</h2>
+      <p class="text-secondary">View all registered RecipeNest users.</p>
 
-        <p class="text-secondary">
-            View all registered RecipeNest users.
-        </p>
+      <!-- Total Users -->
+      <div class="count-card shadow-sm">
+        <h5 class="text-secondary">Total Users</h5>
 
-        <!-- Total Users -->
-        <div class="count-card shadow-sm">
-            <h5 class="text-secondary">Total Users</h5>
+        <div class="count-number">{{ u_data_count }}</div>
+      </div>
 
-            <div class="count-number">
-                {{ u_data_count }}
-            </div>
+      <!-- Users Table Container -->
+      <div class="table-container shadow-sm">
+        <!-- Heading and Search -->
+        <div
+          class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"
+        >
+          <h4 class="mb-0">Registered Users</h4>
+
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchUser"
+              class="form-control"
+              placeholder="Search name, email or username..."
+            />
+          </div>
         </div>
 
-        <!-- Users Table Container -->
-        <div class="table-container shadow-sm">
+        <!-- Table -->
+        <table
+          class="table table-striped table-hover table-bordered text-center align-middle"
+        >
+          <thead class="table-primary">
+            <tr>
+              <th>User ID</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Username</th>
+              <th>Action</th>
+            </tr>
+          </thead>
 
-            <!-- Heading and Search -->
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+          <tbody id="userTable">
+            {% for i in u_data %}
 
-                <h4 class="mb-0">Registered Users</h4>
+            <tr class="user-row">
+              <td>{{ i.id }}</td>
+              <td>{{ i.fullname }}</td>
+              <td>{{ i.email }}</td>
+              <td>{{ i.username }}</td>
+              <td>
+                <a
+                  href="{% url 'delete_user' %}?id={{ i.id }}"
+                  class="btn btn-danger btn-sm"
+                  onclick="return confirm('Are you sure?');"
+                >
+                  Delete
+                </a>
+              </td>
+            </tr>
 
-                <div class="search-box">
-                    <input
-                        type="text"
-                        id="searchUser"
-                        class="form-control"
-                        placeholder="Search name, email or username..."
-                    >
-                </div>
+            {% empty %}
 
-            </div>
+            <tr>
+              <td colspan="4" class="text-center text-secondary">
+                No users registered yet.
+              </td>
+            </tr>
 
-            <!-- Table -->
-            <table class="table table-striped table-hover table-bordered text-center align-middle">
+            {% endfor %}
 
-                <thead class="table-primary">
-                    <tr>
-                        <th>User ID</th>
-                        <th>Full Name</th>
-                        <th>Email</th>
-                        <th>Username</th>
-                    </tr>
-                </thead>
+            <!-- No Search Results -->
+            <tr id="noResults" style="display: none">
+              <td colspan="4" class="text-center text-danger">
+                No matching users found!
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-                <tbody id="userTable">
-
-                    {% for i in u_data %}
-
-                    <tr class="user-row">
-                        <td>{{ i.id }}</td>
-                        <td>{{ i.fullname }}</td>
-                        <td>{{ i.email }}</td>
-                        <td>{{ i.username }}</td>
-                    </tr>
-
-                    {% empty %}
-
-                    <tr>
-                        <td colspan="4" class="text-center text-secondary">
-                            No users registered yet.
-                        </td>
-                    </tr>
-
-                    {% endfor %}
-
-                    <!-- No Search Results -->
-                    <tr id="noResults" style="display: none;">
-                        <td colspan="4" class="text-center text-danger">
-                            No matching users found!
-                        </td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <!-- Back Button -->
-        <div class="mt-4">
-            <a href="/owner_dashboard/" class="btn btn-primary">
-                Back to Dashboard
-            </a>
-        </div>
-
+      <!-- Back Button -->
+      <div class="mt-4">
+        <a href="/owner_dashboard" class="btn btn-primary">
+          Back to Dashboard
+        </a>
+      </div>
     </div>
 
     <!-- Search Functionality -->
     <script>
+      const searchInput = document.getElementById("searchUser");
 
-        const searchInput = document.getElementById("searchUser");
+      searchInput.addEventListener("input", function () {
+        let searchValue = this.value.toLowerCase().trim();
 
-        searchInput.addEventListener("input", function () {
+        let rows = document.querySelectorAll(".user-row");
 
-            let searchValue = this.value.toLowerCase().trim();
+        let visibleCount = 0;
 
-            let rows = document.querySelectorAll(".user-row");
+        rows.forEach(function (row) {
+          let rowText = row.textContent.toLowerCase();
 
-            let visibleCount = 0;
-
-            rows.forEach(function(row) {
-
-                let rowText = row.textContent.toLowerCase();
-
-                if (rowText.includes(searchValue)) {
-
-                    row.style.display = "";
-                    visibleCount++;
-
-                } else {
-
-                    row.style.display = "none";
-
-                }
-
-            });
-
-            document.getElementById("noResults").style.display =
-                visibleCount === 0 && rows.length > 0 ? "" : "none";
-
+          if (rowText.includes(searchValue)) {
+            row.style.display = "";
+            visibleCount++;
+          } else {
+            row.style.display = "none";
+          }
         });
 
+        document.getElementById("noResults").style.display =
+          visibleCount === 0 && rows.length > 0 ? "" : "none";
+      });
     </script>
-
-</body>
+  </body>
 </html>

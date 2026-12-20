@@ -101,3 +101,10 @@ def add_recipe(request):
 def owner_logout(request):
     del request.session["username"]   # session end
     return redirect("owners")    
+
+def delete_user(request):
+    user_id=request.GET.get('id')
+    if id:
+     temp=users.objects.filter(id=user_id).delete()
+     print("result",temp)
+    return redirect("user_count_dashboard")

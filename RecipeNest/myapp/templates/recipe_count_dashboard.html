@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -50,7 +51,7 @@
 
         .recipe-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
         }
 
         .recipe-img {
@@ -78,6 +79,23 @@
             font-size: 13px;
             color: #777;
         }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .action-buttons a,
+        .action-buttons form {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .action-buttons .btn {
+            width: 100%;
+            white-space: nowrap;
+        }
     </style>
 </head>
 
@@ -96,20 +114,25 @@
 
         <!-- Total Recipe Count -->
         <div class="count-box shadow-sm">
+
             <h5 class="text-secondary">Total Recipes</h5>
+
             <div class="count-number">
                 {{ r_data_count }}
             </div>
+
         </div>
 
         <!-- Search Bar -->
         <div class="search-box">
+
             <input
                 type="text"
                 id="searchRecipe"
                 class="form-control form-control-lg"
                 placeholder="Search recipes by name..."
             >
+
         </div>
 
         <!-- Recipe Cards -->
@@ -123,41 +146,85 @@
 
                     <!-- Recipe Image -->
                     {% if i.image %}
-                    <img src="{{ i.image.url }}"
-                         class="recipe-img"
-                         alt="{{ i.recipe_name }}">
+
+                    <img
+                        src="{{ i.image.url }}"
+                        class="recipe-img"
+                        alt="{{ i.recipe_name }}"
+                    >
+
                     {% else %}
+
                     <div class="recipe-img d-flex align-items-center justify-content-center">
                         No Image Available
                     </div>
+
                     {% endif %}
 
                     <div class="card-body">
 
+                        <!-- Recipe Name -->
                         <h5 class="card-title recipe-name">
                             {{ i.recipe_name }}
                         </h5>
 
+                        <!-- Description -->
                         <p class="card-text">
                             {{ i.description|truncatewords:20 }}
                         </p>
 
                         <hr>
 
+                        <!-- Ingredients -->
                         <p class="ingredients">
                             <strong>Ingredients:</strong><br>
                             {{ i.ingredients|truncatewords:15 }}
                         </p>
 
+                        <!-- Added By -->
                         <p class="user-info">
                             <strong>Added By:</strong>
                             {{ i.user.fullname }}
                         </p>
 
+                        <!-- Recipe ID -->
                         <p class="user-info">
                             <strong>Recipe ID:</strong>
                             {{ i.id }}
                         </p>
+
+                        <hr>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+
+                            <!-- View Recipe -->
+                            <a
+                                href="{% url 'view_recipe' i.id %}"
+                                class="btn btn-primary btn-sm"
+                            >
+                                View Recipe
+                            </a>
+
+                            <!-- Delete Recipe -->
+                            <form
+                                method="POST"
+                                action="{% url 'delete_recipe' i.id %}"
+                                onsubmit="return confirm('Are you sure you want to delete this recipe?');"
+                            >
+
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-danger btn-sm"
+                                >
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
 
                     </div>
 
@@ -177,27 +244,34 @@
 
         </div>
 
-        <p id="noResults" class="text-center text-secondary mt-4"
-           style="display:none;">
+        <!-- No Search Results -->
+        <p
+            id="noResults"
+            class="text-center text-secondary mt-4"
+            style="display: none;"
+        >
             No matching recipes found.
         </p>
 
         <!-- Back Button -->
         <div class="mt-5">
-            <a href="/owner_dashboard" class="btn btn-primary">
+
+            <a href="/owner_dashboard/" class="btn btn-primary">
                 Back to Dashboard
             </a>
+
         </div>
 
     </div>
 
-    <!-- Search Functionality -->
+    <!-- Search Functionality: Only one declaration -->
     <script>
+
         const searchInput = document.getElementById("searchRecipe");
 
         searchInput.addEventListener("input", function () {
 
-            let searchValue = this.value.toLowerCase();
+            let searchValue = this.value.toLowerCase().trim();
 
             let cards = document.querySelectorAll(".recipe-item");
 
@@ -206,21 +280,26 @@
             cards.forEach(function (card) {
 
                 let recipeName = card.querySelector(".recipe-name")
-                                      .textContent.toLowerCase();
+                    .textContent.toLowerCase();
 
                 if (recipeName.includes(searchValue)) {
+
                     card.style.display = "";
                     visibleCount++;
+
                 } else {
+
                     card.style.display = "none";
+
                 }
 
             });
 
             document.getElementById("noResults").style.display =
-                visibleCount === 0 ? "block" : "none";
+                visibleCount === 0 && cards.length > 0 ? "block" : "none";
 
         });
+
     </script>
 
 </body>
