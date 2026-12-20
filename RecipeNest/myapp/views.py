@@ -49,7 +49,13 @@ def owner_login(request):
 
 def user_count_dashboard(request):
     u_data=users.objects.all()
-    return render(request,"owner_dashboard.html",{"u_data":u_data})
+    u_data_count=users.objects.count()
+    return render(request,"user_count_dashboard.html",{"u_data":u_data,"u_data_count":u_data_count})
+
+def recipe_count_dashboard(request):
+    r_data=Recipe.objects.all()
+    r_data_count=Recipe.objects.count()
+    return render(request,"recipe_count_dashboard.html",{"r_data":r_data,"r_data_count":r_data_count})
         
 def owner_dashboard(request):
     email=request.session.get("username")  # get session username

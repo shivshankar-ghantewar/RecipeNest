@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RecipeNest | Recipe Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-container {
+            margin-top: 100px;
+            padding: 25px;
+        }
+
+        .count-box {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
+            width: 230px;
+            margin: 25px 0;
+        }
+
+        .count-number {
+            font-size: 45px;
+            font-weight: bold;
+            color: #0d6efd;
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .recipe-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .recipe-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .recipe-card .card-body {
+            padding: 20px;
+        }
+
+        .recipe-card .card-title {
+            font-weight: bold;
+            color: #26344d;
+        }
+
+        .ingredients {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .user-info {
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'nav.html' %}
+
+    <div class="container main-container">
+
+        <!-- Heading -->
+        <h2 class="fw-bold">Recipe Management</h2>
+
+        <p class="text-secondary">
+            View and manage all recipes added by users.
+        </p>
+
+        <!-- Total Recipe Count -->
+        <div class="count-box shadow-sm">
+            <h5 class="text-secondary">Total Recipes</h5>
+            <div class="count-number">
+                {{ r_data_count }}
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchRecipe"
+                class="form-control form-control-lg"
+                placeholder="Search recipes by name..."
+            >
+        </div>
+
+        <!-- Recipe Cards -->
+        <div class="row g-4" id="recipeContainer">
+
+            {% for i in r_data %}
+
+            <div class="col-12 col-sm-6 col-lg-4 recipe-item">
+
+                <div class="card recipe-card shadow-sm">
+
+                    <!-- Recipe Image -->
+                    {% if i.image %}
+                    <img src="{{ i.image.url }}"
+                         class="recipe-img"
+                         alt="{{ i.recipe_name }}">
+                    {% else %}
+                    <div class="recipe-img d-flex align-items-center justify-content-center">
+                        No Image Available
+                    </div>
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        <h5 class="card-title recipe-name">
+                            {{ i.recipe_name }}
+                        </h5>
+
+                        <p class="card-text">
+                            {{ i.description|truncatewords:20 }}
+                        </p>
+
+                        <hr>
+
+                        <p class="ingredients">
+                            <strong>Ingredients:</strong><br>
+                            {{ i.ingredients|truncatewords:15 }}
+                        </p>
+
+                        <p class="user-info">
+                            <strong>Added By:</strong>
+                            {{ i.user.fullname }}
+                        </p>
+
+                        <p class="user-info">
+                            <strong>Recipe ID:</strong>
+                            {{ i.id }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    No recipes available yet.
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <p id="noResults" class="text-center text-secondary mt-4"
+           style="display:none;">
+            No matching recipes found.
+        </p>
+
+        <!-- Back Button -->
+        <div class="mt-5">
+            <a href="/owner_dashboard" class="btn btn-primary">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Search Functionality -->
+    <script>
+        const searchInput = document.getElementById("searchRecipe");
+
+        searchInput.addEventListener("input", function () {
+
+            let searchValue = this.value.toLowerCase();
+
+            let cards = document.querySelectorAll(".recipe-item");
+
+            let visibleCount = 0;
+
+            cards.forEach(function (card) {
+
+                let recipeName = card.querySelector(".recipe-name")
+                                      .textContent.toLowerCase();
+
+                if (recipeName.includes(searchValue)) {
+                    card.style.display = "";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+
+            document.getElementById("noResults").style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        });
+    </script>
+
+</body>
+</html>
