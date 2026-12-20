@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect,HttpResponse
-from .models import users,owner
+from .models import users,owner,Recipe
 from django.contrib import messages
 from django.contrib.auth.hashers import check_password
 
@@ -54,6 +54,7 @@ def user_count_dashboard(request):
 def owner_dashboard(request):
     email=request.session.get("username")  # get session username
     sessionname=email.split("@")[0]
+
     return render(request,"owner_dashboard.html",{"sessionname":sessionname})
 
 
@@ -65,9 +66,29 @@ def user_login(request):
         password=request.POST["password"]
         data1=users.objects.filter(email=email,password=password)
         if data1:
+            user_data=data1.first()
+            request.session["user_id"] = user_data.id
             return render(request,"user_dashboard.html")
         else:
             messages.success(request,"user login failed")
             return redirect("signin")
+
+def add_recipe(request):
+
+    if request.method == "POST":
+        user_id = request.session.get("user_id")
+        user_data = users.objects.get(id=user_id)
+
+        Recipe.objects.create(
+            user=user_data,
+            recipe_name=request.POST["recipe_name"],
+            description=request.POST["description"],
+            ingredients=request.POST["ingredients"],
+            image=request.FILES["image"]
+        )
+
+        return redirect("user_dashboard")
+
+    return render(request, "add_recipe.html")        
             
     
