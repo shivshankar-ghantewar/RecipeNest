@@ -75,7 +75,9 @@ def user_login(request):
         if data1:
             user_data=data1.first()
             request.session["user_id"] = user_data.id
-            return render(request,"user_dashboard.html")
+            rec_data=Recipe.objects.all()
+            rec_count=Recipe.objects.count()
+            return render(request,"user_dashboard.html",{"rec_data":rec_data,"rec_count":rec_count})
         else:
             messages.success(request,"user login failed")
             return redirect("signin")

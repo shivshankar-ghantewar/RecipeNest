@@ -1,42 +1,262 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
-      crossorigin="anonymous"
-    />
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
-      crossorigin="anonymous"
-    ></script>
-  </head>
-  <body>
-    {% include 'nav.html'%}
-    <div class="row d-flex justify-content-center" style="margin-top: 180px;">
-  <div class="col-sm-4 mb-3 mb-sm-0">
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title">All Recipes</h5>
-        <p class="card-text"> </p>
-        <a href="/user_all_recipes" class="btn btn-primary">view All Recipes</a>
-      </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RecipeNest | Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f9fb;
+            font-family: 'Segoe UI', sans-serif;
+            color: #252525;
+        }
+
+        .dashboard {
+            padding: 40px 20px;
+        }
+
+        /* Welcome Section */
+
+        .welcome-section {
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .welcome-section p {
+            color: #777;
+            font-size: 15px;
+        }
+
+        /* Dashboard Cards */
+
+        .dashboard-card {
+            background: #fff;
+            border: 1px solid #f0f0f0;
+            border-radius: 15px;
+            padding: 22px;
+            height: 310px;
+
+            display: flex;
+            flex-direction: column;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            transition: 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+        }
+
+        /* Icons */
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 24px;
+            margin-bottom: 18px;
+        }
+
+        .recipes-icon {
+            background: #fff0e5;
+        }
+
+        .upload-icon {
+            background: #e7f7ed;
+        }
+
+        /* Card Content */
+
+        .dashboard-card h5 {
+            font-size: 18px;
+            font-weight: 650;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        /* Recipe Count */
+
+        .recipe-count {
+            font-size: 34px;
+            font-weight: 750;
+            margin-bottom: 12px;
+        }
+
+        /* Buttons */
+
+        .dashboard-btn {
+            display: inline-block;
+            width: fit-content;
+
+            padding: 10px 17px;
+            border-radius: 8px;
+
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+
+            margin-top: auto;
+            transition: 0.3s ease;
+        }
+
+        .btn-orange {
+            background: #f47721;
+            color: #fff;
+        }
+
+        .btn-orange:hover {
+            background: #d95f10;
+            color: #fff;
+        }
+
+        .btn-green {
+            background: #198754;
+            color: #fff;
+        }
+
+        .btn-green:hover {
+            background: #146c43;
+            color: #fff;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 768px) {
+
+            .dashboard {
+                padding: 30px 15px;
+            }
+
+            .welcome-section h2 {
+                font-size: 24px;
+            }
+
+            .dashboard-card {
+                height: 290px;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .welcome-section h2 {
+                font-size: 22px;
+            }
+
+            .dashboard-card {
+                height: 280px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    {% include 'nav.html' %}
+
+    <div class="container dashboard" style="margin-top: 80px;">
+
+        <!-- Welcome Section -->
+
+        <div class="welcome-section">
+            <h2>Welcome to RecipeNest! 👋</h2>
+
+            <p>
+                Manage your recipes and discover delicious food creations.
+            </p>
+        </div>
+
+        <!-- Dashboard Cards -->
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- All Recipes -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon recipes-icon">
+                        🍽️
+                    </div>
+
+                    <h5>All Recipes</h5>
+
+                    <p>
+                        Explore all the delicious recipes available
+                        on RecipeNest.
+                    </p>
+
+                    <div class="recipe-count">
+                        {{ rec_count }}
+                    </div>
+
+                    <a href="/user_all_recipes"
+                       class="dashboard-btn btn-orange">
+                        View All Recipes →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Upload Recipe -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon upload-icon">
+                        🥗
+                    </div>
+
+                    <h5>Upload Your Recipe</h5>
+
+                    <p>
+                        Share your favorite recipes and let others
+                        discover your cooking.
+                    </p>
+
+                    <a href="/user_your_recipes"
+                       class="dashboard-btn btn-green">
+                        Add New Recipe +
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
-  </div>
-  <div class="col-sm-4 ms-5">
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title">Your Recipes</h5>
-        <p class="card-text"></p>
-        <a href="/user_your_recipes" class="btn btn-primary">view your Recipes</a>
-      </div>
-    </div>
-  </div>
-</div>
-  </body>
+
+</body>
 </html>
