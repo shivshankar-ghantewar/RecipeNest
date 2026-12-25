@@ -173,7 +173,7 @@
               <div class="action-buttons">
                 <!-- View Recipe -->
                 <a
-                href="recipe?id={{i.id}}"
+                href="recipe/{{i.id}}"
                   class="btn btn-primary btn-sm"
                 >
                   View Recipe
@@ -182,7 +182,7 @@
                 <!-- Delete Recipe -->
                 <form
                   method="POST"
-                  action="delete_recipe?id={{i.id}}"
+                  action="delete_recipe/{{i.id}}"
                   onsubmit="
                     return confirm(
                       'Are you sure you want to delete this recipe?',

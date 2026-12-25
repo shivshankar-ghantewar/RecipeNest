@@ -155,27 +155,15 @@
               <!-- Recipe Name -->
               <h5 class="card-title recipe-name">{{ i.recipe_name }}</h5>
 
-              <!-- Description -->
-              <p class="card-text">{{ i.description|truncatewords:20 }}</p>
 
               <hr />
 
-              <!-- Ingredients -->
-              <p class="ingredients">
-                <strong>Ingredients:</strong><br />
-                {{ i.ingredients|truncatewords:15 }}
-              </p>
+
 
               <!-- Added By -->
               <p class="user-info">
                 <strong>Added By:</strong>
                 {{ i.user.fullname }}
-              </p>
-
-              <!-- Recipe ID -->
-              <p class="user-info">
-                <strong>Recipe ID:</strong>
-                {{ i.id }}
               </p>
 
               <hr />
@@ -184,7 +172,7 @@
               <div class="action-buttons">
                 <!-- View Recipe -->
                 <a
-                  href="recipe?id={{i.id}}"
+                  href="recipe/{{i.id}}"
                   class="btn btn-primary btn-sm"
                 >
                   View Recipe

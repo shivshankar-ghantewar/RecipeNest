@@ -15,4 +15,7 @@ urlpatterns = [
    path("recipe_count_dashboard",views.recipe_count_dashboard, name="recipe_count_dashboard"),
    path("user_count_dashboard",views.user_count_dashboard, name="user_count_dashboard"),
    path("delete_user",views.delete_user,name="delete_user"),
+   path("user_all_recipes",views.user_all_recipes,name="user_all_recipes"),
+   path("recipe/<int:id>",views.recipe,name="recipe"),
+   path("add_your_recipes/<int:id>",views.add_your_recipes,name="recipe"),
 ]

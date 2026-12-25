@@ -2,6 +2,7 @@ from django.shortcuts import render,redirect,HttpResponse
 from .models import users,owner,Recipe
 from django.contrib import messages
 from django.contrib.auth.hashers import check_password
+from django.shortcuts import render, get_object_or_404
 
 # Create your views here.
 
@@ -77,19 +78,17 @@ def user_login(request):
             request.session["user_id"] = user_data.id
             rec_data=Recipe.objects.all()
             rec_count=Recipe.objects.count()
-            return render(request,"user_dashboard.html",{"rec_data":rec_data,"rec_count":rec_count})
+            return render(request,"user_dashboard.html",{"rec_data":rec_data,"rec_count":rec_count,"data1":data1})
         else:
             messages.success(request,"user login failed")
             return redirect("signin")
 
 def add_recipe(request):
-
     if request.method == "POST":
-        user_id = request.session.get("user_id")
-        user_data = users.objects.get(id=user_id)
+
 
         Recipe.objects.create(
-            user=user_data,
+            user=request.POST["user_id"],
             recipe_name=request.POST["recipe_name"],
             description=request.POST["description"],
             ingredients=request.POST["ingredients"],
@@ -116,5 +115,12 @@ def user_all_recipes(request):
     rec_count=Recipe.objects.count()
     return render(request,"user_all_recipe.html",{"rec_data":rec_data,"rec_count":rec_count})
 
-def user_your_recipes(request):
-    return render(request,"user_your_recipe.html")
+
+def recipe(request,id):
+    data = get_object_or_404(Recipe, id=id)
+    print(data)
+    return render(request,"recipe.html",{"data":data})
+
+
+def add_your_recipes(request,id):
+    return render(request,"add_recipe.html",{"id":id})

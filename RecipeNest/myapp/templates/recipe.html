@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ data.recipe_name }} | RecipeNest</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f8f9fb;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .recipe-container {
+            max-width: 850px;
+            margin: 50px auto;
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        }
+
+        .recipe-img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+        }
+
+        .recipe-content {
+            padding: 30px;
+        }
+
+        .recipe-title {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .recipe-description {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+
+        .recipe-info {
+            background: #fff5ed;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .back-btn {
+            background: #f47721;
+            color: white;
+            padding: 11px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .back-btn:hover {
+            background: #d95f10;
+            color: white;
+        }
+
+        @media(max-width: 576px) {
+            .recipe-img {
+                height: 240px;
+            }
+
+            .recipe-content {
+                padding: 20px;
+            }
+
+            .recipe-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'nav.html' %}
+
+    <div class="container recipe-container" style="margin-top: 80px;">
+
+        <div class="recipe-card">
+
+            {% if data.image %}
+                <img src="{{ data.image.url }}"
+                     class="recipe-img"
+                     alt="{{ data.recipe_name }}">
+            {% else %}
+                <div class="recipe-img bg-light d-flex align-items-center justify-content-center">
+                    No Image Available
+                </div>
+            {% endif %}
+
+            <div class="recipe-content">
+
+                <h1 class="recipe-title">
+                    {{ data.recipe_name }}
+                </h1>
+
+                <p class="recipe-description">
+                    {{ data.description }}
+                </p>
+
+                <div class="recipe-info">
+                    <strong>Added By:</strong>
+                    {{ data.user.fullname }}
+                    <br>
+
+                    <strong>Recipe ID:</strong>
+                    {{ data.id }}
+                </div>
+
+                <h4 class="section-title">
+                    Ingredients 🥗
+                </h4>
+
+                <p class="recipe-description">
+                    {{ data.ingredients|linebreaksbr }}
+                </p>
+
+                <a href="/user_all_recipes" class="back-btn">
+                    ← Back to Recipes
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% include 'nav.html'%}
+    <form action="add_recipe" method="post">
+        <h1>add your recipe</h1>
+        {% csrf_token %}
+        <input type="hidden" name="user_id" value="{{data.id}}"> <br> <br>
+        <input type="text" name="recipe_name" placeholder="add recipe name"> <br> <br>
+        <input type="text" name="description" placeholder="add recipe description"> <br> <br>
+        <input type="text" name="ingradients" placeholder="add ingradients here"> <br> <br>
+        <input type="file" name="image" > <br> <br>
+        <button type="submit">submit recipe</button>
+    </form>
+</body>
+</html>
