@@ -155,16 +155,10 @@
               <!-- Recipe Name -->
               <h5 class="card-title recipe-name">{{ i.recipe_name }}</h5>
 
-              <!-- Description -->
-              <p class="card-text">{{ i.description|truncatewords:20 }}</p>
 
               <hr />
 
-              <!-- Ingredients -->
-              <p class="ingredients">
-                <strong>Ingredients:</strong><br />
-                {{ i.ingredients|truncatewords:15 }}
-              </p>
+             
 
               <!-- Added By -->
               <p class="user-info">
@@ -184,7 +178,7 @@
               <div class="action-buttons">
                 <!-- View Recipe -->
                 <a
-                  href="{% url 'view_recipe' i.id %}"
+                href="recipe?id={{i.id}}"
                   class="btn btn-primary btn-sm"
                 >
                   View Recipe
@@ -193,7 +187,7 @@
                 <!-- Delete Recipe -->
                 <form
                   method="POST"
-                  action="{% url 'delete_recipe' i.id %}"
+                  action="delete_recipe?id={{i.id}}"
                   onsubmit="
                     return confirm(
                       'Are you sure you want to delete this recipe?',
@@ -233,7 +227,7 @@
 
       <!-- Back Button -->
       <div class="mt-5">
-        <a href="/owner_dashboard/" class="btn btn-primary">
+        <a href="/owner_dashboard" class="btn btn-primary">
           Back to Dashboard
         </a>
       </div>

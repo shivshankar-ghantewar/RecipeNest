@@ -108,3 +108,11 @@ def delete_user(request):
      temp=users.objects.filter(id=user_id).delete()
      print("result",temp)
     return redirect("user_count_dashboard")
+
+def user_all_recipes(request):
+    rec_data=Recipe.objects.all()
+    rec_count=Recipe.objects.count()
+    return render(request,"user_all_recipe.html",{"rec_data":rec_data,"rec_count":rec_count})
+
+def user_your_recipes(request):
+    return render(request,"user_your_recipe.html")
