@@ -128,5 +128,8 @@ def recipe(request,id):
 def add_your_recipes(request,id):
     return render(request,"add_your_recipe.html",{"id":id})
 
+def delete_recipe(request,id):
+    Recipe.objects.filter(id=id).delete()
+    return redirect("recipe_count_dashboard")
 
 
