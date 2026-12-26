@@ -3,6 +3,14 @@ from .models import users,owner,Recipe
 from django.contrib import messages
 from django.contrib.auth.hashers import check_password
 from django.shortcuts import render, get_object_or_404
+import logging
+
+from django.conf import settings
+from django.http import JsonResponse
+from django.views.decorators.http import require_http_methods
+from django.views.decorators.csrf import csrf_protect
+
+from openai import OpenAI
 
 # Create your views here.
 
@@ -133,3 +141,130 @@ def delete_recipe(request,id):
     return redirect("recipe_count_dashboard")
 
 
+
+# ai chatbot 
+logger = logging.getLogger(__name__)
+
+
+@require_http_methods(["GET", "POST"])
+@csrf_protect
+def ai_chat_api(request):
+
+    chat_history = request.session.get("ai_chat_history", [])
+
+    # Load previous chat when popup opens
+    if request.method == "GET":
+        return JsonResponse({
+            "success": True,
+            "chat_history": chat_history
+        })
+
+    user_message = request.POST.get("message", "").strip()
+
+    if not user_message:
+        return JsonResponse({
+            "success": False,
+            "error": "Please enter a message."
+        }, status=400)
+
+    if len(user_message) > 1000:
+        return JsonResponse({
+            "success": False,
+            "error": "Message should not exceed 1000 characters."
+        }, status=400)
+
+    if not settings.FREEMODEL_IN_API_KEY:
+        return JsonResponse({
+            "success": False,
+            "error": "FreeModel API key is not configured."
+        }, status=500)
+
+    try:
+        client = OpenAI(
+            base_url="https://freemodel.in/v1",
+            api_key=settings.FREEMODEL_IN_API_KEY,
+            timeout=60.0
+        )
+
+        messages = [
+            {
+                "role": "system",
+                "content": """
+You are RecipeNest AI, a friendly cooking assistant.
+
+Help users with:
+1. Indian and international recipes.
+2. Cooking instructions.
+3. Ingredient substitutions.
+4. Cooking tips and serving suggestions.
+5. Recipe ideas based on available ingredients.
+
+Rules:
+- Use simple beginner-friendly language.
+- Give ingredient quantities when suggesting recipes.
+- Use headings and numbered steps where useful.
+- Stay focused on food and cooking.
+- Politely redirect unrelated questions to cooking topics.
+- Give cautious food safety and allergy guidance.
+"""
+            }
+        ]
+
+        # Add previous conversation
+        for chat in chat_history[-10:]:
+            role = chat.get("role")
+
+            if role in ["user", "assistant"]:
+                messages.append({
+                    "role": role,
+                    "content": chat.get("message", "")
+                })
+
+        # Add current question
+        messages.append({
+            "role": "user",
+            "content": user_message
+        })
+
+        response = client.chat.completions.create(
+            model=settings.FREEMODEL_MODEL,
+            messages=messages,
+            temperature=0.7,
+            max_tokens=1500
+        )
+
+        ai_reply = response.choices[0].message.content
+
+        if not ai_reply:
+            ai_reply = "Sorry, I could not generate an answer. Please try again."
+
+        # Save both messages in session
+        chat_history.append({
+            "role": "user",
+            "message": user_message
+        })
+
+        chat_history.append({
+            "role": "assistant",
+            "message": ai_reply
+        })
+
+        request.session["ai_chat_history"] = chat_history[-20:]
+
+        return JsonResponse({
+            "success": True,
+            "reply": ai_reply
+        })
+
+    except Exception:
+        logger.exception("RecipeNest AI API error")
+
+        return JsonResponse({
+            "success": False,
+            "error": "AI service is unavailable. Please try again."
+        }, status=503)
+
+
+def ai_assistant(request):
+    # Optional full-page chatbot route
+    return render(request, "ai_assistant.html")

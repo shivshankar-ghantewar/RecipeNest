@@ -20,4 +20,6 @@ urlpatterns = [
    path("add_your_recipes/<int:id>",views.add_your_recipes,name="add_your_recipes"),
    path("add_recipe",views.add_recipe,name="add_recipe"),
    path("delete_recipe/<int:id>",views.delete_recipe,name="delete_recipe"),
+   path("ai_assistant/", views.ai_assistant, name="ai_assistant"),
+   path("ai_chat_api/", views.ai_chat_api, name="ai_chat_api"),
 ]

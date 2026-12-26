@@ -152,4 +152,15 @@ import os
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR,'media')
 
+# ai chatbot
+import os
+from dotenv import load_dotenv
 
+load_dotenv()
+
+FREEMODEL_IN_API_KEY = os.getenv("FREEMODEL_IN_API_KEY")
+
+FREEMODEL_MODEL = os.getenv(
+    "FREEMODEL_MODEL",
+    "deepseek-v4.1-flash-1017"
+)

@@ -1,0 +1,520 @@
+
+<style>
+    /* Floating AI Button */
+    .ai-float-btn {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        border: none;
+        background: #f47721;
+        color: white;
+        font-size: 28px;
+        cursor: pointer;
+        z-index: 9999;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+        transition: 0.3s;
+    }
+
+    .ai-float-btn:hover {
+        background: #d95f12;
+        transform: scale(1.08);
+    }
+
+    /* Chat Window */
+    .ai-chat-window {
+        position: fixed;
+        right: 25px;
+        bottom: 105px;
+        width: 360px;
+        height: 480px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+        z-index: 9999;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .ai-chat-window.active {
+        display: flex;
+    }
+
+    /* Header */
+    .ai-chat-header {
+        background: #171717;
+        color: white;
+        padding: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .ai-chat-header h5 {
+        color: #f47721;
+        margin: 0;
+        font-weight: bold;
+    }
+
+    .ai-chat-header small {
+        color: #ddd;
+    }
+
+    .ai-close {
+        border: none;
+        background: transparent;
+        color: white;
+        font-size: 26px;
+        cursor: pointer;
+    }
+
+    /* Chat Body */
+    .ai-chat-body {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        background: #f8f9fa;
+    }
+
+    .ai-msg {
+        padding: 11px 13px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        max-width: 90%;
+        font-size: 14px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .ai-user {
+        background: #f47721;
+        color: white;
+        margin-left: auto;
+    }
+
+    .ai-bot {
+        background: white;
+        color: #222;
+        border: 1px solid #eee;
+        margin-right: auto;
+    }
+
+    /* Footer */
+    .ai-chat-footer {
+        padding: 12px;
+        border-top: 1px solid #eee;
+        background: white;
+    }
+
+    .ai-chat-form {
+        display: flex;
+        gap: 8px;
+    }
+
+    .ai-chat-input {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid #ddd;
+        border-radius: 22px;
+        padding: 10px 13px;
+        outline: none;
+    }
+
+    .ai-chat-input:focus {
+        border-color: #f47721;
+    }
+
+    .ai-send-btn {
+        border: none;
+        border-radius: 22px;
+        padding: 10px 15px;
+        background: #f47721;
+        color: white;
+        cursor: pointer;
+    }
+
+    .ai-send-btn:hover {
+        background: #d95f12;
+    }
+
+    .ai-send-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .ai-typing {
+        color: #777;
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .ai-error {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 8px;
+    }
+
+    /* Mobile Responsive */
+    @media(max-width: 480px) {
+        .ai-chat-window {
+            width: calc(100% - 24px);
+            height: 70vh;
+            right: 12px;
+            bottom: 90px;
+        }
+
+        .ai-float-btn {
+            right: 18px;
+            bottom: 18px;
+        }
+    }
+</style>
+
+
+<!-- Floating Button -->
+<button type="button"
+        class="ai-float-btn"
+        id="aiFloatBtn"
+        aria-label="Open AI Assistant">
+    🤖
+</button>
+
+
+<!-- Chat Window -->
+<div class="ai-chat-window" id="aiChatWindow">
+
+    <!-- Header -->
+    <div class="ai-chat-header">
+
+        <div>
+            <h5>RecipeNest AI</h5>
+            <small>Your Personal Cooking Assistant</small>
+        </div>
+
+        <button type="button"
+                class="ai-close"
+                id="aiCloseBtn"
+                aria-label="Close Chat">
+            &times;
+        </button>
+
+    </div>
+
+
+    <!-- Chat Messages -->
+    <div class="ai-chat-body" id="aiChatBody">
+
+        <div class="ai-msg ai-bot">
+            Hello! 👋 Welcome to RecipeNest AI.
+
+            Ask me anything about recipes and cooking!
+        </div>
+
+    </div>
+
+
+    <!-- Input -->
+    <div class="ai-chat-footer">
+
+        <form class="ai-chat-form" id="aiChatForm">
+
+            {% csrf_token %}
+
+            <input type="text"
+                   name="message"
+                   id="aiMessageInput"
+                   class="ai-chat-input"
+                   placeholder="Ask about cooking..."
+                   maxlength="1000"
+                   autocomplete="off"
+                   required>
+
+            <button type="submit"
+                    class="ai-send-btn"
+                    id="aiSendBtn">
+                Send
+            </button>
+
+        </form>
+
+        <div id="aiError" class="ai-error"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+(function () {
+
+    const floatBtn = document.getElementById("aiFloatBtn");
+    const chatWindow = document.getElementById("aiChatWindow");
+    const closeBtn = document.getElementById("aiCloseBtn");
+
+    const chatBody = document.getElementById("aiChatBody");
+    const chatForm = document.getElementById("aiChatForm");
+
+    const messageInput = document.getElementById("aiMessageInput");
+    const sendBtn = document.getElementById("aiSendBtn");
+    const errorBox = document.getElementById("aiError");
+
+    const apiUrl = "{% url 'ai_chat_api' %}";
+
+    let historyLoaded = false;
+    let loadingHistory = false;
+
+
+    // CSRF Token
+    function getCSRFToken() {
+
+        return chatForm.querySelector(
+            '[name="csrfmiddlewaretoken"]'
+        ).value;
+
+    }
+
+
+    // Add Message
+    function addMessage(message, sender) {
+
+        const messageDiv = document.createElement("div");
+
+        messageDiv.className =
+            sender === "user"
+                ? "ai-msg ai-user"
+                : "ai-msg ai-bot";
+
+        messageDiv.textContent = message;
+
+        chatBody.appendChild(messageDiv);
+
+        scrollChat();
+
+    }
+
+
+    // Scroll to bottom
+    function scrollChat() {
+
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+    }
+
+
+    // Safe JSON Response Handler
+    async function getJSONResponse(response) {
+
+        const contentType = response.headers.get("content-type") || "";
+
+        if (!contentType.includes("application/json")) {
+
+            const htmlResponse = await response.text();
+
+            console.error("Django returned HTML:", htmlResponse);
+
+            if (response.status === 404) {
+                throw new Error("AI API URL not found. Check your urls.py.");
+            }
+
+            if (response.status === 403) {
+                throw new Error("CSRF verification failed. Refresh the page.");
+            }
+
+            if (response.redirected) {
+                throw new Error("Request was redirected. Check your Django login or URL settings.");
+            }
+
+            throw new Error(
+                "Django returned HTML instead of JSON. HTTP status: " +
+                response.status
+            );
+
+        }
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.error || "Something went wrong."
+            );
+
+        }
+
+        return data;
+
+    }
+
+
+    // Load Previous Chat
+    async function loadHistory() {
+
+        if (historyLoaded || loadingHistory) {
+            return;
+        }
+
+        loadingHistory = true;
+
+        try {
+
+            const response = await fetch(apiUrl, {
+
+                method: "GET",
+
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+
+            });
+
+            const data = await getJSONResponse(response);
+
+            chatBody.innerHTML = "";
+
+            if (data.chat_history && data.chat_history.length > 0) {
+
+                data.chat_history.forEach(function (chat) {
+
+                    addMessage(
+                        chat.message,
+                        chat.role
+                    );
+
+                });
+
+            } else {
+
+                addMessage(
+                    "Hello! 👋 Welcome to RecipeNest AI. Ask me anything about recipes and cooking!",
+                    "assistant"
+                );
+
+            }
+
+            historyLoaded = true;
+
+        } catch (error) {
+
+            errorBox.textContent = error.message;
+
+            console.error("History error:", error);
+
+        } finally {
+
+            loadingHistory = false;
+
+            scrollChat();
+
+        }
+
+    }
+
+
+    // Open Chatbot
+    floatBtn.addEventListener("click", function () {
+
+        chatWindow.classList.toggle("active");
+
+        if (chatWindow.classList.contains("active")) {
+
+            loadHistory();
+
+            messageInput.focus();
+
+        }
+
+    });
+
+
+    // Close Chatbot
+    closeBtn.addEventListener("click", function () {
+
+        chatWindow.classList.remove("active");
+
+    });
+
+
+    // Send Message Using AJAX
+    chatForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const message = messageInput.value.trim();
+
+        if (!message) {
+            return;
+        }
+
+        errorBox.textContent = "";
+
+        addMessage(message, "user");
+
+        messageInput.value = "";
+
+        sendBtn.disabled = true;
+        sendBtn.textContent = "...";
+
+        const typing = document.createElement("div");
+
+        typing.className = "ai-typing";
+
+        typing.textContent = "RecipeNest AI is typing...";
+
+        chatBody.appendChild(typing);
+
+        scrollChat();
+
+        try {
+
+            const formData = new FormData();
+
+            formData.append("message", message);
+
+            const response = await fetch(apiUrl, {
+
+                method: "POST",
+
+                headers: {
+                    "X-CSRFToken": getCSRFToken(),
+                    "X-Requested-With": "XMLHttpRequest"
+                },
+
+                body: formData
+
+            });
+
+            const data = await getJSONResponse(response);
+
+            typing.remove();
+
+            addMessage(
+                data.reply,
+                "assistant"
+            );
+
+        } catch (error) {
+
+            typing.remove();
+
+            errorBox.textContent = error.message;
+
+            console.error("AI Chat Error:", error);
+
+        } finally {
+
+            sendBtn.disabled = false;
+
+            sendBtn.textContent = "Send";
+
+            messageInput.focus();
+
+        }
+
+    });
+
+})();
+</script>
