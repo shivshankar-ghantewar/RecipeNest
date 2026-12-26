@@ -17,5 +17,7 @@ urlpatterns = [
    path("delete_user",views.delete_user,name="delete_user"),
    path("user_all_recipes",views.user_all_recipes,name="user_all_recipes"),
    path("recipe/<int:id>",views.recipe,name="recipe"),
-   path("add_your_recipes/<int:id>",views.add_your_recipes,name="recipe"),
+   path("add_your_recipes/<int:id>",views.add_your_recipes,name="add_your_recipes"),
+   path("add_recipe",views.add_recipe,name="add_recipe"),
+   path("delete_recipe",views.delete_recipe,name="delete_recipe"),
 ]

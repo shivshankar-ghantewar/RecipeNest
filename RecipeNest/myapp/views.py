@@ -73,29 +73,32 @@ def user_login(request):
         email=request.POST["email"]
         password=request.POST["password"]
         data1=users.objects.filter(email=email,password=password)
+        data=get_object_or_404(users,email=email,password=password)
         if data1:
+            print(data)
             user_data=data1.first()
             request.session["user_id"] = user_data.id
             rec_data=Recipe.objects.all()
             rec_count=Recipe.objects.count()
-            return render(request,"user_dashboard.html",{"rec_data":rec_data,"rec_count":rec_count,"data1":data1})
+            return render(request,"user_dashboard.html",{"rec_data":rec_data,"rec_count":rec_count,"data":data})
         else:
             messages.success(request,"user login failed")
             return redirect("signin")
 
 def add_recipe(request):
     if request.method == "POST":
-
+        id=request.POST['user_id']
+        data=get_object_or_404(users,id=id)
 
         Recipe.objects.create(
-            user=request.POST["user_id"],
+            user=data,
             recipe_name=request.POST["recipe_name"],
             description=request.POST["description"],
             ingredients=request.POST["ingredients"],
             image=request.FILES["image"]
         )
 
-        return redirect("user_dashboard")
+        return redirect("user_all_recipes")
 
     return render(request, "add_recipe.html")        
             
@@ -123,4 +126,7 @@ def recipe(request,id):
 
 
 def add_your_recipes(request,id):
-    return render(request,"add_recipe.html",{"id":id})
+    return render(request,"add_your_recipe.html",{"id":id})
+
+
+

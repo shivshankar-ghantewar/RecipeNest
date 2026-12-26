@@ -1,21 +1,220 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Add Recipe | RecipeNest</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f9fb;
+            font-family: 'Segoe UI', sans-serif;
+            color: #252525;
+        }
+
+        .form-container {
+            max-width: 750px;
+            margin: 45px auto;
+            padding: 0 15px;
+        }
+
+        .form-card {
+            background: #fff;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        .form-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-heading h2 {
+            font-size: 29px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-heading p {
+            color: #777;
+            font-size: 15px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        .form-control:focus {
+            border-color: #f47721;
+            box-shadow: 0 0 0 3px rgba(244,119,33,0.12);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .image-input {
+            background: #fff9f4;
+            padding: 15px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #f47721;
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 12px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #d95f10;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #f47721;
+        }
+
+        @media(max-width: 576px) {
+            .form-card {
+                padding: 22px;
+            }
+
+            .form-heading h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    {% include 'nav.html'%}
-    <form action="add_recipe" method="post">
-        <h1>add your recipe</h1>
-        {% csrf_token %}
-        <input type="hidden" name="user_id" value="{{data.id}}"> <br> <br>
-        <input type="text" name="recipe_name" placeholder="add recipe name"> <br> <br>
-        <input type="text" name="description" placeholder="add recipe description"> <br> <br>
-        <input type="text" name="ingradients" placeholder="add ingradients here"> <br> <br>
-        <input type="file" name="image" > <br> <br>
-        <button type="submit">submit recipe</button>
-    </form>
+
+    {% include 'nav.html' %}
+
+    <div class="container form-container" style="margin-top: 50px;">
+
+        <div class="form-card">
+
+            <!-- Heading -->
+
+            <div class="form-heading">
+                <h2>Share Your Recipe 🍽️</h2>
+                <p>
+                    Add your favorite recipe and share your cooking
+                    with the RecipeNest community.
+                </p>
+            </div>
+
+            <!-- Recipe Form -->
+
+            <form action="{% url 'add_recipe' %}"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <input type="hidden" name="user_id" value="{{ id }}">
+
+                <!-- Recipe Name -->
+
+                <div class="mb-4">
+                    <label class="form-label">Recipe Name</label>
+
+                    <input type="text"
+                           name="recipe_name"
+                           class="form-control"
+                           placeholder="Enter your recipe name"
+                           required>
+                </div>
+
+                <!-- Description -->
+
+                <div class="mb-4">
+                    <label class="form-label">Recipe Description</label>
+
+                    <textarea name="description"
+                              class="form-control"
+                              placeholder="Write your recipe here..."
+                              required></textarea>
+                </div>
+
+                <!-- Ingredients -->
+
+                <div class="mb-4">
+                    <label class="form-label">Ingredients</label>
+
+                    <textarea name="ingredients"
+                              class="form-control"
+                              placeholder="Enter ingredients (e.g. Paneer, Onion, Tomato...)"
+                              required></textarea>
+                </div>
+
+                <!-- Recipe Image -->
+
+                <div class="mb-4">
+                    <label class="form-label">Recipe Image</label>
+
+                    <input type="file"
+                           name="image"
+                           class="form-control image-input"
+                           accept="image/*"
+                           required>
+
+                    <small class="text-muted">
+                        Upload a clear image of your prepared dish.
+                    </small>
+                </div>
+
+                <!-- Submit -->
+
+                <button type="submit" class="submit-btn">
+                    Add Recipe +
+                </button>
+
+            </form>
+
+            <a href="/user_dashboard" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
 </body>
 </html>
